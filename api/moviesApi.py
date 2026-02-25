@@ -1,6 +1,6 @@
 from Movies.constants import CREATE_GET_ENDPOINT
 from Movies.fixture import json_create_movie
-from Movies.Custom_requseter import CustomRequester
+from Movies.Custom_requester import CustomRequester
 from Movies.constants import BASE_URL
 
 # Определите ваш класс
@@ -11,6 +11,14 @@ class MoviesApi(CustomRequester):
 
 
     def created_movies(self,data,expected_status = (200,201)):
+        return self.send_request(
+            method="post",
+            endpoint = f"{CREATE_GET_ENDPOINT}",
+            data = data,
+            expected_status= expected_status
+        )
+
+    def negative_created_movies(self,data,expected_status = (409,)):
         return self.send_request(
             method="post",
             endpoint = f"{CREATE_GET_ENDPOINT}",

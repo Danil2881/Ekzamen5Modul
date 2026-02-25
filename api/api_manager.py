@@ -1,5 +1,4 @@
 from Movies.api.moviesApi import MoviesApi
-# from Movies.api.moviesApi import ReceivingApi
 import pytest
 import requests
 

@@ -37,7 +37,8 @@ class DataGenerator:
 
     @staticmethod
     def generate_name_movies():
-        return faker.word()
+        unique_suffix = ''.join(random.choices(string.ascii_letters + string.digits, k=8))
+        return f"{faker.word()}_{unique_suffix}"
 
     @staticmethod
     def generate_img_movie():
